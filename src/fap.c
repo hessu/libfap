@@ -1620,7 +1620,7 @@ int fap_tnc2_to_ax25(char const* tnc2frame, size_t tnc2frame_len,
 
 
 
-void fap_init()
+void fap_init(void)
 {
 	if ( !fapint_initialized )
 	{
@@ -1705,7 +1705,7 @@ void fap_init()
 
 
 
-void fap_cleanup()
+void fap_cleanup(void)
 {
 	if ( fapint_initialized )
 	{

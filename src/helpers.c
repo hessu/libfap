@@ -3797,7 +3797,7 @@ char* fapint_check_kiss_callsign(char* input)
 
 
 
-fap_packet_t* fapint_create_packet()
+fap_packet_t* fapint_create_packet(void)
 {
 	fap_packet_t* result = malloc(sizeof(fap_packet_t));
 	if ( !result ) return NULL;
