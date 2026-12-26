@@ -59,7 +59,7 @@ int fapint_parse_header(fap_packet_t* packet, short const is_ax25)
 	fapint_llist_item_t* current_elem;
 	short seenq = 0;
 	
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 	
 	/* Separate source callsign and the rest. */
@@ -318,7 +318,7 @@ int fapint_parse_mice(fap_packet_t* packet, char const* input, size_t const inpu
 	double speed, course_speed, course_speed_tmp, course;
 	char dao[3];
 
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 
 	/* Body must be at least 8 chars long. Destination callsign must exist. */
@@ -763,7 +763,7 @@ time_t fapint_parse_timestamp(char const* input)
 	time_t thismonth, nextmonth, prevmonth, result;
 	const time_t now = time(NULL);
 	
-	unsigned int const matchcount = 5;
+	enum { matchcount = 5 };
 	regmatch_t matches[matchcount];
 
 	gmtime_r(&now, &now_struct);
@@ -1066,7 +1066,7 @@ int fapint_parse_normal(fap_packet_t* packet, char const* input)
 	char lat_deg[3], lat_min[6], lon_deg[4], lon_min[6], tmp_5b[5];
 	double lat, lon;
 	
-	unsigned int const matchcount = 9;
+	enum { matchcount = 9 };
 	regmatch_t matches[matchcount];
 
 	
@@ -1241,7 +1241,7 @@ void fapint_parse_comment(fap_packet_t* packet, char const* input, size_t const 
 	char* tmp_str, *rest = NULL;
 	size_t rest_len = 0, tmp_us;
 
-	unsigned int const matchcount = 2;
+	enum { matchcount = 2 };
 	regmatch_t matches[matchcount];
 	
 	
@@ -1431,7 +1431,7 @@ int fapint_parse_nmea(fap_packet_t* packet, char const* input, size_t const inpu
 	unsigned int year, month, day, hours, mins, secs;
 	struct tm timestamp;
 	
-	unsigned int const matchcount = 5;
+	enum { matchcount = 5 };
 	regmatch_t matches[matchcount];
 	
 	/* Create working copy of input with no trailing white spaces. */
@@ -2207,7 +2207,7 @@ int fapint_parse_message(fap_packet_t* packet, char const* input, size_t const i
 	char* tmp;
 	short skipping_spaces = 1;
 					
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 
 
@@ -2582,7 +2582,7 @@ int fapint_parse_wx(fap_packet_t* packet, char const* input, size_t const input_
 	char* rest = NULL, *tmp_str;
 	size_t rest_len, tmp_us;
 	
-	unsigned int const matchcount = 5;
+	enum { matchcount = 5 };
 	regmatch_t matches[matchcount];
         
 	/* Check that we have something to look at. */
@@ -3000,7 +3000,7 @@ int fapint_parse_wx(fap_packet_t* packet, char const* input, size_t const input_
 
 int fapint_parse_telemetry(fap_packet_t* packet, char const* input)
 {
-	unsigned int matchcount = 13;
+	enum { matchcount = 13 };
 	regmatch_t matches[matchcount];
 	
 	char* tmp_str;
@@ -3117,7 +3117,7 @@ int fapint_parse_wx_peet_logging(fap_packet_t* packet, char const* input)
 
 	int i, retval = 1;
 
-	unsigned int matchcount = 2;
+	enum { matchcount = 2 };
 	regmatch_t matches[matchcount];
 	
 	
@@ -3391,7 +3391,7 @@ int fapint_parse_wx_peet_packet(fap_packet_t* packet, char const* input)
 	int i, retval = 1;
 	int16_t temp;
 
-	unsigned int matchcount = 2;
+	enum { matchcount = 2 };
 	regmatch_t matches[matchcount];
 	
 	
@@ -3751,7 +3751,7 @@ int fapint_parse_dao(fap_packet_t* packet, char input[3])
 
 char* fapint_check_kiss_callsign(char* input)
 {
-	unsigned int matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 	
 	size_t len;

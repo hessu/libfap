@@ -868,7 +868,7 @@ int fap_count_digihops(fap_packet_t const* packet)
 	char* element;
 	char* call_ssid;
 
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 				
 	
@@ -943,7 +943,7 @@ int fap_count_digihops(fap_packet_t const* packet)
 
 char* fap_check_ax25_call(char const* input, short const add_ssid0)
 {
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 
     int ssid = 0;
@@ -1383,7 +1383,7 @@ int fap_tnc2_to_ax25(char const* tnc2frame, size_t tnc2frame_len,
     size_t len;
 	char* tmp_str;
 	
-	unsigned int const matchcount = 6;
+	enum { matchcount = 6 };
 	regmatch_t matches[matchcount];
 	
 	

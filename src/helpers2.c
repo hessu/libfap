@@ -91,7 +91,7 @@ int fapint_parse_symbol_from_dst_callsign(fap_packet_t* packet)
 	char code[2];
 	char tmp_2b[2];
 
-	unsigned int const matchcount = 3;
+	enum { matchcount = 3 };
 	regmatch_t matches[matchcount];
 
 
@@ -426,7 +426,7 @@ int fapint_get_nmea_latlon(fap_packet_t* packet, char* field1, char* field2)
 	unsigned int tmp_us;
 	size_t len;
 	
-	unsigned int matchcount = 4;
+	enum { matchcount = 4 };
 	regmatch_t matches[matchcount];
 	
 
@@ -544,7 +544,7 @@ void fapint_parse_comment_telemetry(fap_packet_t* packet, char** rest, size_t* r
 	char* tmp_str;
 	size_t tmp_us;
 	
-	unsigned int const matchcount = 8;
+	enum { matchcount = 8 };
 	regmatch_t matches[matchcount];
 	
 	/* Look for base91-telemetry. */
